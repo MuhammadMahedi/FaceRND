@@ -134,10 +134,10 @@ public class FaceRecognitionHelper {
         for (FaceStorageHelper.RegisteredUser user : registeredUsers) {
             float similarity = calculateSimilarity(faceFeatures, user.faceFeatures);
 
-            Log.d("MyFaceRecognitionHelper", "similarity: " + similarity);
+            Log.d("FaceSimilarity", "similarity: " + similarity);
 
             if (similarity > bestSimilarity && similarity >= RECOGNITION_THRESHOLD) {
-                Log.d("MyFaceRecognitionHelper", "Match found with similarity: " + similarity);
+                Log.d("FaceSimilarity", "Match found with similarity: " + similarity);
                 bestSimilarity = similarity;
                 bestMatch = user;
             }

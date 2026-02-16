@@ -116,7 +116,7 @@ public class AttendanceActivity extends AppCompatActivity {
             if (recognizedUser != null && blinkDetected) {
                 markAttendance();
             } else if (recognizedUser == null) {
-                Toast.makeText(this, "❌ Face not recognized. Only registered users can mark attendance.", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "Face not recognized. Only registered users can mark attendance.", Toast.LENGTH_LONG).show();
             } else if (!blinkDetected) {
                 Toast.makeText(this, "Please blink to confirm you are a live person", Toast.LENGTH_SHORT).show();
             }
@@ -204,7 +204,7 @@ public class AttendanceActivity extends AppCompatActivity {
             resetRecognitionState();
             runOnUiThread(() -> {
                 tvUserName.setText("User: Multiple Faces");
-                tvStatus.setText("❌ Multiple faces detected");
+                tvStatus.setText("Multiple faces detected");
                 tvBlinkStatus.setText("Please ensure only ONE person is in frame");
                 btnMarkAttendance.setEnabled(false);
             });
@@ -252,14 +252,14 @@ public class AttendanceActivity extends AppCompatActivity {
                 resetBlinkDetection();
 
                 runOnUiThread(() -> {
-                    tvUserName.setText("User: UNKNOWN ❌");
-                    tvStatus.setText("❌ Face not recognized");
+                    tvUserName.setText("User: Unknown");
+                    tvStatus.setText("Face not recognized");
                     tvBlinkStatus.setText("You are not registered in the system");
                     btnMarkAttendance.setEnabled(false); // CRITICAL: Button stays disabled
 
                     // After multiple failed attempts, show warning
                     if (consecutiveUnrecognizedCount >= MAX_UNRECOGNIZED_ATTEMPTS) {
-                        Toast.makeText(AttendanceActivity.this, "⚠️ Unrecognized user. Please register first or contact administrator.", Toast.LENGTH_LONG).show();
+                        Log.d(TAG, "Unrecognized user. Please register first or contact administrator.");
                         consecutiveUnrecognizedCount = 0; // Reset counter after warning
                     }
                 });
@@ -310,20 +310,20 @@ public class AttendanceActivity extends AppCompatActivity {
     private void updateUIForRecognizedUser() {
         runOnUiThread(() -> {
             if (recognizedUser != null) {
-                tvUserName.setText("User: ✓ " + recognizedUser.name);
+                tvUserName.setText("User: " + recognizedUser.name);
 
                 if (consecutiveRecognitionCount < REQUIRED_RECOGNITIONS) {
                     tvStatus.setText("Verifying identity... (" + consecutiveRecognitionCount + "/" + REQUIRED_RECOGNITIONS + ")");
                     tvBlinkStatus.setText("Please hold still...");
                     btnMarkAttendance.setEnabled(false);
                 } else {
-                    tvStatus.setText("✓ Identity verified!");
+                    tvStatus.setText("Identity verified!");
 
                     if (blinkDetected) {
-                        tvBlinkStatus.setText("✓ Liveness confirmed! Ready to mark attendance.");
+                        tvBlinkStatus.setText("Liveness confirmed! Ready to mark attendance.");
                         btnMarkAttendance.setEnabled(true); // ONLY enabled for recognized + blink
                     } else if (waitingForBlink) {
-                        tvBlinkStatus.setText("👁️ Please BLINK to confirm you are live...");
+                        tvBlinkStatus.setText("Please blink to confirm you are live...");
                         btnMarkAttendance.setEnabled(false);
                     } else {
                         tvBlinkStatus.setText("Detecting liveness...");
@@ -365,12 +365,12 @@ public class AttendanceActivity extends AppCompatActivity {
         String timestamp = sdf.format(new Date());
 
         // Log attendance (in production, save to database)
-        String message = "✓ Attendance marked for " + recognizedUser.name + " at " + timestamp;
+        String message = "Attendance marked for " + recognizedUser.name + " at " + timestamp;
         Log.i(TAG, message);
 
         runOnUiThread(() -> {
             Toast.makeText(this, message, Toast.LENGTH_LONG).show();
-            tvStatus.setText("✓ Attendance marked successfully!");
+            tvStatus.setText("Attendance marked successfully!");
             tvBlinkStatus.setText("Thank you, " + recognizedUser.name + "!");
             btnMarkAttendance.setEnabled(false);
 

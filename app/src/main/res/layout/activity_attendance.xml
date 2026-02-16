@@ -45,10 +45,10 @@
             android:layout_marginBottom="8dp"
             android:background="#FFEBEE"
             android:gravity="center"
-            android:padding="12dp"
+            android:padding="8dp"
             android:text="⚠️ Only registered users can mark attendance"
             android:textColor="#FF5722"
-            android:textSize="14sp"
+            android:textSize="13sp"
             tools:ignore="HardcodedText" />
 
         <TextView
@@ -85,7 +85,7 @@
             android:padding="8dp"
             android:text=""
             android:textColor="#FF9800"
-            android:textSize="16sp"
+            android:textSize="14sp"
             android:textStyle="bold" />
 
         <Button

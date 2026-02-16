@@ -12,7 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="Face Attendance System"
+        android:text="Face Detection and Recognition System"
         android:textColor="#333333"
         android:textSize="14sp"
         android:textStyle="bold"
