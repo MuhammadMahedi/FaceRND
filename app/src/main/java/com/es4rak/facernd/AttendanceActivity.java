@@ -64,6 +64,9 @@ public class AttendanceActivity extends AppCompatActivity {
     private int consecutiveUnrecognizedCount = 0;
     private static final int MAX_UNRECOGNIZED_ATTEMPTS = 10;
 
+
+    private boolean verificationComplete = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -166,7 +169,9 @@ public class AttendanceActivity extends AppCompatActivity {
     @SuppressLint("SetTextI18n")
     @OptIn(markerClass = ExperimentalGetImage.class)
     private void processImage(@NonNull ImageProxy imageProxy) {
-        if (isProcessingAttendance) {
+
+        // Stop processing if verification is complete or attendance is being processed
+        if (isProcessingAttendance || verificationComplete) {
             imageProxy.close();
             return;
         }
@@ -322,6 +327,9 @@ public class AttendanceActivity extends AppCompatActivity {
                     if (blinkDetected) {
                         tvBlinkStatus.setText("Liveness confirmed! Ready to mark attendance.");
                         btnMarkAttendance.setEnabled(true); // ONLY enabled for recognized + blink
+
+                        verificationComplete = true; // STOPS detection
+
                     } else if (waitingForBlink) {
                         tvBlinkStatus.setText("Please blink to confirm you are live...");
                         btnMarkAttendance.setEnabled(false);
